@@ -64,8 +64,9 @@ REST_FRAMEWORK = {
 }
 
 SIMPLE_JWT = {
-    # access живёт мало: если его украдут, он быстро протухнет
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
+    # access живёт час: хватает на показ в Postman без постоянного refresh,
+    # но если его украдут, он всё равно скоро протухнет
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
     # refresh живёт долго, по нему выдают новый access
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
     'AUTH_HEADER_TYPES': ('Bearer',),
